@@ -1,0 +1,11 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Form cue",
+  "type": "object",
+  "required": ["cue", "category"],
+  "additionalProperties": false,
+  "properties": {
+    "cue": { "type": "string", "description": "One actionable cue, under 15 words" },
+    "category": { "type": "string", "enum": ["posture", "foot_placement", "rhythm", "good_form"] }
+  }
+}
