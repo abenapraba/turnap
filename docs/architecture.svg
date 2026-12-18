@@ -1,0 +1,43 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 520" font-family="-apple-system, Segoe UI, Helvetica, Arial, sans-serif">
+  <title>TurnAP system architecture: safety lives on the machine; AI sits behind a backend</title>
+  <rect width="640" height="520" fill="#ffffff"/>
+  <text x="40" y="38" font-size="17" font-weight="600" fill="#1a1a1a">Safety lives on the machine; AI sits behind a backend</text>
+  <defs>
+    <marker id="a" viewBox="0 0 10 10" refX="5" refY="9" markerWidth="8" markerHeight="8" orient="auto">
+      <path d="M0,0 L10,0 L5,10 z" fill="#9a9a9a"/>
+    </marker>
+  </defs>
+
+  <!-- layer 1 -->
+  <rect x="80" y="60" width="480" height="78" rx="10" fill="#e3edfb" stroke="#2f6fd6" stroke-width="2"/>
+  <text x="100" y="86" font-size="15" font-weight="600" fill="#1a1a1a">Safety layer: ESP32 on the machine</text>
+  <text x="100" y="107" font-size="13" fill="#333">Drives both motors, reads current sensor and e-stop</text>
+  <text x="100" y="126" font-size="13" fill="#555">Stops on any hit. Works with no internet.</text>
+
+  <line x1="320" y1="138" x2="320" y2="176" stroke="#9a9a9a" stroke-width="1.5" marker-end="url(#a)"/>
+  <text x="334" y="162" font-size="12" fill="#555">Bluetooth: commands down, status up</text>
+
+  <!-- layer 2 -->
+  <rect x="80" y="180" width="480" height="78" rx="10" fill="#ffffff" stroke="#bdbdb5" stroke-width="1.5"/>
+  <text x="100" y="206" font-size="15" font-weight="600" fill="#1a1a1a">Phone app (Android)</text>
+  <text x="100" y="227" font-size="13" fill="#333">BLE control, camera and mic capture, session log</text>
+  <text x="100" y="246" font-size="13" fill="#555">Talks only to your backend, never to Gemini</text>
+
+  <line x1="320" y1="258" x2="320" y2="296" stroke="#9a9a9a" stroke-width="1.5" marker-end="url(#a)"/>
+  <text x="334" y="282" font-size="12" fill="#555">HTTPS: sessions and clips</text>
+
+  <!-- layer 3 -->
+  <rect x="80" y="300" width="480" height="78" rx="10" fill="#ffffff" stroke="#bdbdb5" stroke-width="1.5"/>
+  <text x="100" y="326" font-size="15" font-weight="600" fill="#1a1a1a">Backend (Cloud Run)</text>
+  <text x="100" y="347" font-size="13" fill="#333">Gemini proxy holds the API key; Firestore stores workouts</text>
+  <text x="100" y="366" font-size="13" fill="#555">Logs every prompt and response</text>
+
+  <line x1="320" y1="378" x2="320" y2="416" stroke="#9a9a9a" stroke-width="1.5" marker-end="url(#a)"/>
+  <text x="334" y="402" font-size="12" fill="#555">API key stays on the server</text>
+
+  <!-- layer 4 -->
+  <rect x="80" y="420" width="480" height="78" rx="10" fill="#ffffff" stroke="#bdbdb5" stroke-width="1.5"/>
+  <text x="100" y="446" font-size="15" font-weight="600" fill="#1a1a1a">Gemini API (Google cloud)</text>
+  <text x="100" y="467" font-size="13" fill="#333">Vision coaching, live voice, adaptive programs</text>
+  <text x="100" y="486" font-size="13" fill="#555">Never in the stop loop</text>
+</svg>
